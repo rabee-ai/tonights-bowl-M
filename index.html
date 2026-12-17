@@ -6,7 +6,7 @@ body{font-family:system-ui,sans-serif;margin:0;background:#fff8f0;color:#2b2118}
 header{background:#e8710a;color:#fff;padding:20px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:20px;max-width:1100px;margin:auto}
 .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0002}
-.emoji{font-size:56px;text-align:center}.bar{background:#eee;border-radius:8px;height:12px;overflow:hidden}
+.emoji{font-size:56px;text-align:center}.photo{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block}.photolabel{font-size:11px;color:#999;text-align:right;margin:2px 0 0}.bar{background:#eee;border-radius:8px;height:12px;overflow:hidden}
 .fill{background:#e8710a;height:100%}button{background:#e8710a;color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;width:100%}
 .small{font-size:13px;color:#666}.sim{background:#fff3cd;padding:8px;text-align:center;font-size:13px}
 input[type=email],input[type=number]{padding:10px;border:1px solid #ccc;border-radius:10px;font-size:15px;margin:4px 0}
@@ -14,7 +14,7 @@ input[type=email],input[type=number]{padding:10px;border:1px solid #ccc;border-r
 </style></head><body>
 <header><h1>🍲 Tonight's Bowl</h1><p>One night of waiting = one bowl of food · <i>Satu malam menunggu = satu mangkuk makanan</i></p>
 <p class="small" style="color:#ffe">Model: animal-facts only, GroupKFold-by-rescuer AUC 0.7284 · runs 100% in your browser · RM3 per bowl</p></header>
-<div class="sim">⚠️ Demo: pets are illustrative and payments are <b>simulated</b> — no real money moves.</div>
+<div class="sim">⚠️ Demo: pets and photos are illustrative (Wikimedia Commons, see PHOTO_CREDITS) and payments are <b>simulated</b> — no real money moves.</div>
 <div style="text-align:center;padding:14px"><label>Show: <select id="filter" onchange="render()"><option value="all">All pets</option><option value="2">Cats</option><option value="1">Dogs</option><option value="high">Highest long-wait risk</option></select></label>
 <p class="small">Sorted by long-wait risk. A reserved share protects black, senior and special-needs pets from being overlooked.</p></div>
 <div class="grid" id="grid"></div>
@@ -39,18 +39,18 @@ function predict(f){let s=MODEL.init;for(const t of MODEL.trees){let n=0;
  return 1/(1+Math.exp(-s));}
 // features: Type,AgeLog,Gender,MaturitySize,FurLength,Vaccinated,Dewormed,Sterilized,Health,Mixed,Black,Multi,BreedFreq,Adult,Senior
 const pets=[
- {name:"Hitam",emoji:"🐱",desc:"Black adult cat, shy but gentle",f:[2,3.4,2,2,1,1,1,1,1,1,1,0,5.5,1,0],funded:12},
- {name:"Kopi",emoji:"🐕",desc:"Senior mixed-breed dog",f:[1,4.3,1,3,1,1,1,1,2,1,0,0,6.0,1,1],funded:30},
- {name:"Mochi",emoji:"🐱",desc:"Kitten, 3 months",f:[2,1.4,2,1,2,1,1,2,1,1,0,0,5.0,0,0],funded:5},
- {name:"Raja",emoji:"🐶",desc:"Large adult dog, vaccinated",f:[1,3.6,1,4,1,1,1,1,1,0,0,0,4.0,1,0],funded:18},
- {name:"Bintang",emoji:"🐈",desc:"Adult cat with special needs",f:[2,3.8,2,2,2,1,1,1,3,1,0,0,5.2,1,0],funded:8},
- {name:"Comel",emoji:"🐩",desc:"Puppy, 4 months",f:[1,1.6,2,2,3,1,1,2,1,0,0,0,4.5,0,0],funded:22},
- {name:"Siti",emoji:"🐱",desc:"Black senior cat, calm",f:[2,4.6,2,2,1,1,1,1,2,1,1,0,5.8,1,1],funded:9},
- {name:"Ahmad",emoji:"🐕",desc:"Adult mixed dog, medium",f:[1,3.9,1,3,2,1,1,2,1,1,0,1,6.2,1,0],funded:14},
- {name:"Luna",emoji:"🐱",desc:"Young adult cat, long fur",f:[2,3.2,2,2,3,1,1,1,1,0,0,1,4.2,1,0],funded:20},
- {name:"Bobo",emoji:"🐶",desc:"Senior large dog, gentle",f:[1,4.8,1,4,1,1,1,1,2,1,0,0,6.0,1,1],funded:26},
- {name:"Mimi",emoji:"🐈",desc:"Kitten, 5 months, playful",f:[2,1.8,2,1,2,2,2,2,1,1,0,1,5.4,0,0],funded:3},
- {name:"Rocky",emoji:"🐕‍🦺",desc:"Adult dog, special care",f:[1,4.0,1,3,1,1,1,1,3,1,1,0,5.6,1,0],funded:11}];
+ {name:"Hitam",photo:"photos/hitam.jpg",emoji:"🐱",desc:"Black adult cat, shy but gentle",f:[2,3.4,2,2,1,1,1,1,1,1,1,0,5.5,1,0],funded:12},
+ {name:"Kopi",photo:"photos/kopi.jpg",emoji:"🐕",desc:"Senior mixed-breed dog",f:[1,4.3,1,3,1,1,1,1,2,1,0,0,6.0,1,1],funded:30},
+ {name:"Mochi",photo:"photos/mochi.jpg",emoji:"🐱",desc:"Kitten, 3 months",f:[2,1.4,2,1,2,1,1,2,1,1,0,0,5.0,0,0],funded:5},
+ {name:"Raja",photo:"photos/raja.jpg",emoji:"🐶",desc:"Large adult dog, vaccinated",f:[1,3.6,1,4,1,1,1,1,1,0,0,0,4.0,1,0],funded:18},
+ {name:"Bintang",photo:"photos/bintang.jpg",emoji:"🐈",desc:"Adult cat with special needs",f:[2,3.8,2,2,2,1,1,1,3,1,0,0,5.2,1,0],funded:8},
+ {name:"Comel",photo:"photos/comel.jpg",emoji:"🐩",desc:"Puppy, 4 months",f:[1,1.6,2,2,3,1,1,2,1,0,0,0,4.5,0,0],funded:22},
+ {name:"Siti",photo:"photos/siti.jpg",emoji:"🐱",desc:"Black senior cat, calm",f:[2,4.6,2,2,1,1,1,1,2,1,1,0,5.8,1,1],funded:9},
+ {name:"Ahmad",photo:"photos/ahmad.jpg",emoji:"🐕",desc:"Adult mixed dog, medium",f:[1,3.9,1,3,2,1,1,2,1,1,0,1,6.2,1,0],funded:14},
+ {name:"Luna",photo:"photos/luna.jpg",emoji:"🐱",desc:"Young adult cat, long fur",f:[2,3.2,2,2,3,1,1,1,1,0,0,1,4.2,1,0],funded:20},
+ {name:"Bobo",photo:"photos/bobo.jpg",emoji:"🐶",desc:"Senior large dog, gentle",f:[1,4.8,1,4,1,1,1,1,2,1,0,0,6.0,1,1],funded:26},
+ {name:"Mimi",photo:"photos/mimi.jpg",emoji:"🐈",desc:"Kitten, 5 months, playful",f:[2,1.8,2,1,2,2,2,2,1,1,0,1,5.4,0,0],funded:3},
+ {name:"Rocky",photo:"photos/rocky.jpg",emoji:"🐕‍🦺",desc:"Adult dog, special care",f:[1,4.0,1,3,1,1,1,1,3,1,1,0,5.6,1,0],funded:11}];
 const grid=document.getElementById('grid');
 pets.forEach(p=>{p.prob=predict(p.f);p.goal=Math.round(20+p.prob*110);});
 function bowlWord(n){return n===1?"bowl":"bowls";}
@@ -59,7 +59,7 @@ function render(){const mode=document.getElementById('filter').value;
  if(mode==="1"||mode==="2")list=list.filter(p=>p.f[0]===Number(mode));
  if(mode==="high")list=list.filter(p=>p.prob>=0.35);
  grid.innerHTML=list.map(p=>{const pct=Math.min(100,Math.round(p.funded/p.goal*100));const full=p.funded>=p.goal;
-  return `<div class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p class="small">${p.desc}</p>
+  return `<div class="card"><img class="photo" src="${p.photo}" alt="Illustrative photo for ${p.name}" loading="lazy" onerror="this.outerHTML='<div class=emoji>'+p.emoji+'</div>'"><p class="photolabel">illustrative photo · Wikimedia Commons</p><h3>${p.name}</h3><p class="small">${p.desc}</p>
   <p>Long-wait risk: <b>${Math.round(p.prob*100)}%</b> · goal <b>${p.goal} ${bowlWord(p.goal)}</b></p>
   <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
   <p class="small">${p.funded}/${p.goal} bowls funded (${pct}%)</p>
